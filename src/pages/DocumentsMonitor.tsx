@@ -263,7 +263,7 @@ function DayEntriesModal({
 
   return (
     <div style={M.overlay}>
-      <div style={{ ...M.box, maxWidth: '760px' }}>
+      <div style={{ ...M.box, maxWidth: '1200px', width: '95vw', maxHeight: '95vh' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
           <div>
             <h3 style={M.title}>Entries for {formattedDate}</h3>
@@ -284,7 +284,7 @@ function DayEntriesModal({
               <thead>
                 <tr>
                   <th style={M.detailHead}>Type</th>
-                  {COLUMNS.map(col => <th key={col} style={M.detailHead}>{col}</th>)}
+                  {COLUMNS.map(col => <th key={col} style={{ ...M.detailHead, width: COL_WIDTHS[col] }}>{col}</th>)}
                 </tr>
               </thead>
               <tbody>
