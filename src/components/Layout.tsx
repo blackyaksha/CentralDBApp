@@ -40,6 +40,7 @@ function RoleGuard({ children }: { children: React.ReactNode }) {
 export default function Layout() {
   const navigate = useNavigate();
   const [logoutHovered, setLogoutHovered] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
   const role = sessionStorage.getItem("role") ?? "viewer"
@@ -141,7 +142,7 @@ export default function Layout() {
             padding: "12px 8px",
             display: "flex",
             flexDirection: "column",
-            gap: 2,
+            gap: 6,
             overflowY: "auto",
             overflowX: "hidden",
           }}
@@ -163,6 +164,8 @@ export default function Layout() {
             <NavLink
               to="/app/activity-log"
               onClick={(e) => e.stopPropagation()}
+              onMouseEnter={() => setHovered(true)}
+              onMouseLeave={() => setHovered(false)}
               title={collapsed ? "Activity Log" : undefined}
               style={({ isActive }) => ({
                 display: "flex",
@@ -170,15 +173,17 @@ export default function Layout() {
                 alignItems: "center",
                 justifyContent: collapsed ? "center" : "flex-start",
                 gap: 10,
-                padding: collapsed ? "10px" : "10px 14px",
+                padding: collapsed ? "14px" : "18px 14px",
                 borderRadius: 8,
                 textDecoration: "none",
                 fontSize: 13,
                 fontWeight: 500,
                 transition: "all 0.15s ease",
-                background: isActive ? "#2d4a7c" : "transparent",
-                color: isActive ? "#fff" : "#a3b8d9",
-                border: "1px solid transparent",
+                background: isActive ? "#2d4a7c" : hovered ? "#34548a" : "transparent",
+                color: isActive || hovered ? "#fff" : "#a3b8d9",
+                border: hovered ? "1px solid rgba(96,165,250,0.6)" : "1px solid transparent",
+                transform: hovered ? "translateX(4px)" : "none",
+                boxShadow: hovered ? "0 4px 14px rgba(0,0,0,0.35)" : "none",
                 overflow: "hidden",
                 whiteSpace: "nowrap",
               })}
@@ -286,15 +291,17 @@ function NavItem({
         alignItems: "center",
         justifyContent: collapsed ? "center" : "flex-start",
         gap: 10,
-        padding: collapsed ? "10px" : "10px 14px",
+        padding: collapsed ? "14px" : "18px 14px",
         borderRadius: 8,
         textDecoration: "none",
         fontSize: 13,
         fontWeight: 500,
         transition: "all 0.15s ease",
-        background: isActive ? "#2d4a7c" : hovered ? "#253853" : "transparent",
-        color: isActive ? "#fff" : hovered ? "#fff" : "#a3b8d9",
-        border: "1px solid transparent",
+        background: isActive ? "#2d4a7c" : hovered ? "#34548a" : "transparent",
+        color: isActive || hovered ? "#fff" : "#a3b8d9",
+        border: hovered ? "1px solid rgba(96,165,250,0.6)" : "1px solid transparent",
+        transform: hovered ? "translateX(4px)" : "none",
+        boxShadow: hovered ? "0 4px 14px rgba(0,0,0,0.35)" : "none",
         overflow: "hidden",
         whiteSpace: "nowrap",
       })}

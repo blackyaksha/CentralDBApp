@@ -337,7 +337,7 @@ function DayEntriesModal({
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function DocumentsMonitor() {
   const [rows, setRows] = useState<Row[]>([])
-  const [loading, setLoading] = useState(true)
+  const [, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const fileName = 'Documents-Monitoring.xlsx'
   const [exportMenuOpen, setExportMenuOpen] = useState(false)
@@ -345,7 +345,7 @@ export default function DocumentsMonitor() {
   const [selectedDay, setSelectedDay] = useState<{ date: string; rows: Row[] } | null>(null)
   const [editingRow, setEditingRow] = useState<Row | null>(null)
   const [hoveredDay, setHoveredDay] = useState<string | null>(null)
-  const tableRef = useRef<HTMLDivElement | null>(null)
+
   const exportMenuRef = useRef<HTMLDivElement | null>(null)
 
   const [fMonth, setFMonth] = useState('')
